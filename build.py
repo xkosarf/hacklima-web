@@ -4,7 +4,7 @@
 python3 build.py            ostrý build, skončí chybou, ak v configu niečo chýba
 python3 build.py --preview  náhľad, chýbajúce údaje zobrazí ako [NÁZOV]
 """
-import html, json, re, shutil, sys
+import hashlib, html, json, re, shutil, sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -33,8 +33,11 @@ certs = "\n".join(cert(c) for c in json.loads((root / "certs.json").read_text("u
 dist = root / "dist"
 shutil.rmtree(dist, ignore_errors=True)
 shutil.copytree(root / "site", dist)
+# Verzia v adrese štýlov: po zmene si ich prehliadač stiahne hneď, nie až po vypršaní cache.
+css = hashlib.sha256((dist / "style.css").read_bytes()).hexdigest()[:8]
 for page in dist.glob("*.html"):
-    text = re.sub(r"\{\{(\w+)\}\}", lambda m: html.escape(values[m[1]]), page.read_text("utf-8").replace("{{CERTS}}", certs))
+    text = re.sub(r"\{\{(\w+)\}\}", lambda m: html.escape(values[m[1]]), page.read_text("utf-8").replace("{{CERTS}}", certs)
+                  .replace("/style.css", f"/style.css?v={css}"))
     page.write_text(text, "utf-8")
 
 # RFC 9116. Platnosť je 11 mesiacov od buildu, takže web aspoň raz za rok treba znova nasadiť.

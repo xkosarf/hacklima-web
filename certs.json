@@ -1,12 +1,12 @@
 [
   {
     "name": "Manažér kybernetickej bezpečnosti",
-    "issuer": "Certifikát NBÚ",
-    "image": "",
+    "issuer": "Certifikát KCCKB podľa schémy NBÚ, ev. č. MKB/033/O-024",
+    "image": "mkb.svg",
     "url": ""
   },
   {
-    "name": "AWS Certified Solutions Architect",
+    "name": "AWS Certified Solutions Architect – Associate",
     "issuer": "Amazon Web Services",
     "image": "aws.png",
     "url": ""
