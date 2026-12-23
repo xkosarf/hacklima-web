@@ -100,4 +100,16 @@ figcaption{font-size:14px;text-align:center}
 .doc p+p{margin-top:12px}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media (max-width:760px){.nav{column-gap:24px}.nav .logo{order:-2}.nav .small{order:-1}}
+.menu-btn{display:none}
+@media (min-width:861px){
+.menu[popover]{display:flex;gap:4px 32px;position:static;width:auto;height:auto;margin:0;padding:0;border:0;overflow:visible;background:none;color:inherit}
+}
+@media (max-width:860px){
+.nav{flex-wrap:nowrap;gap:12px;padding-block:14px}
+.nav .small{order:1;white-space:nowrap;padding:9px 16px}
+.menu-btn{order:2;flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:6px;background:#2050ee;color:#fff;cursor:pointer}
+.menu{position:absolute;inset:78px 16px auto;width:auto;margin:0;padding:8px 0;border:0;border-radius:8px;background:#fff;color:var(--ink);box-shadow:0 12px 32px #0a133066}
+.menu a{display:block;padding:13px 20px;font-size:18px;font-weight:600}
+.menu a+a{border-top:1px solid var(--pale)}
+}
+@media (max-width:359px){.nav{gap:10px}.nav .logo{font-size:18px}.nav .small{padding-inline:9px;font-size:15px}}
