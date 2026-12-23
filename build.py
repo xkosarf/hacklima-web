@@ -18,11 +18,23 @@ if missing and not preview:
 values = {k: v or f"[{k}]" for k, v in config.items()}
 values["PHONE_LINK"] = re.sub(r"[^\d+]", "", config["PHONE"])
 
+
+# Odznak sa zobrazí, len keď je jeho obrázok v site/badges/. Inak sa použije neutrálna ikona.
+def cert(c):
+    e = html.escape
+    image = c["image"] if c["image"] and (root / "site/badges" / c["image"]).is_file() else "certifikat.svg"
+    link = f' · <a href="{e(c["url"])}">Overiť</a>' if c["url"] else ""
+    return (f'      <li><img src="/badges/{e(image)}" alt="" width="88" height="88" loading="lazy">'
+            f'<div><strong>{e(c["name"])}</strong><span>{e(c["issuer"])}{link}</span></div></li>')
+
+
+certs = "\n".join(cert(c) for c in json.loads((root / "certs.json").read_text("utf-8")))
+
 dist = root / "dist"
 shutil.rmtree(dist, ignore_errors=True)
 shutil.copytree(root / "site", dist)
 for page in dist.glob("*.html"):
-    text = re.sub(r"\{\{(\w+)\}\}", lambda m: html.escape(values[m[1]]), page.read_text("utf-8"))
+    text = re.sub(r"\{\{(\w+)\}\}", lambda m: html.escape(values[m[1]]), page.read_text("utf-8").replace("{{CERTS}}", certs))
     page.write_text(text, "utf-8")
 
 # RFC 9116. Platnosť je 11 mesiacov od buildu, takže web aspoň raz za rok treba znova nasadiť.
