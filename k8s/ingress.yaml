@@ -1,0 +1,91 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hacklima-web
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts: [hacklima.sk]
+      secretName: hacklima-sk-tls
+  rules:
+    - host: hacklima.sk
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: hacklima-web
+                port: {name: http}
+---
+# Presmerovania na hacklima.sk robí nginx. Každá doména má vlastný certifikát,
+# aby chýbajúci DNS záznam jednej nezablokoval ostatné.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hacklima-web-redirects
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts: [www.hacklima.sk]
+      secretName: www-hacklima-sk-tls
+    - hosts: [nehacklima.sk]
+      secretName: nehacklima-sk-tls
+    - hosts: [www.nehacklima.sk]
+      secretName: www-nehacklima-sk-tls
+    - hosts: [kdssystems.sk]
+      secretName: kdssystems-sk-tls
+    - hosts: [www.kdssystems.sk]
+      secretName: www-kdssystems-sk-tls
+  rules:
+    - host: www.hacklima.sk
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: hacklima-web
+                port: {name: http}
+    - host: nehacklima.sk
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: hacklima-web
+                port: {name: http}
+    - host: www.nehacklima.sk
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: hacklima-web
+                port: {name: http}
+    - host: kdssystems.sk
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: hacklima-web
+                port: {name: http}
+    - host: www.kdssystems.sk
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: hacklima-web
+                port: {name: http}

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hacklima-web
+spec:
+  selector: {app: hacklima-web}
+  ports:
+    - {name: http, port: 80, targetPort: http}

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacklima – kybernetická bezpečnosť pre malé a stredné firmy</title>
+<meta name="description" content="Previerka zraniteľností, pomoc po kybernetickom útoku, threat hunting a príprava na NIS2 pre malé a stredné firmy na Slovensku.">
+<link rel="canonical" href="https://hacklima.sk/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:url" content="https://hacklima.sk/">
+<meta property="og:title" content="Hacklima – kybernetická bezpečnosť pre firmy">
+<meta property="og:description" content="Nájdeme slabé miesto vašej firmy skôr než útočník. A keď už útok prišiel, pomôžeme ho zvládnuť.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#obsah">Preskočiť na obsah</a>
+
+<header class="blue">
+  <nav class="wrap nav" aria-label="Hlavná navigácia">
+    <a class="logo" href="/">hacklima</a>
+    <a href="#sluzby">Služby</a>
+    <a href="#previerka">Ako to prebieha</a>
+    <a href="#nis2">NIS2</a>
+    <a href="#kto">Kto to robí</a>
+    <a class="btn hot small" href="#utok">Hackli nás</a>
+  </nav>
+  <div class="wrap hero">
+    <div class="hero-text">
+      <h1>Nájdeme slabé miesto vašej firmy skôr než útočník</h1>
+      <p class="lead">Kybernetická bezpečnosť pre malé a stredné firmy. Preveríme, kade sa k vám dá dostať, pomôžeme po útoku a povieme vám zrozumiteľne, čo opraviť ako prvé.</p>
+      <div class="buttons">
+        <a class="btn light" href="#kontakt">Objednať previerku</a>
+        <a class="btn outline" href="#sluzby">Pozrieť služby</a>
+      </div>
+    </div>
+    <figure class="hero-art">
+      <svg viewBox="0 0 600 480" role="img" aria-label="Ilustrácia: tepelná mapa rizík firmy. Najhorúcejšie miesto je VPN bez dvojfaktorového overenia.">
+        <path d="M70 120C150 10 330 0 450 50S610 210 570 330 400 480 250 460 30 400 20 290 20 190 70 120Z" fill="#2050ee"/>
+        <path d="M170 130C250 50 390 50 470 110S570 250 520 340 370 430 260 400 130 330 125 250 130 170 170 130Z" fill="#4570f8"/>
+        <path d="M240 160C300 100 410 105 465 160S510 280 465 330 350 375 280 345 200 280 205 230 215 185 240 160Z" fill="#8ba8ff"/>
+        <path d="M285 185C330 145 405 150 438 195S455 280 420 308 335 325 295 298 255 215 285 185Z" fill="#ffc9ad"/>
+        <path d="M315 205C345 178 395 185 412 215S415 270 390 285 335 290 315 268 295 225 315 205Z" fill="#ff7a3d"/>
+        <path d="M110 130L360 238M505 110L360 238M120 365L360 238M485 385L360 238" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+        <g fill="#fff"><circle cx="110" cy="130" r="9"/><circle cx="505" cy="110" r="9"/><circle cx="120" cy="365" r="9"/><circle cx="485" cy="385" r="9"/></g>
+        <circle cx="360" cy="238" r="13" fill="#0a1330"/>
+        <g font-size="19" font-weight="700" text-anchor="middle" fill="#fff"><text x="110" y="108">E-shop</text><text x="505" y="88">Microsoft 365</text><text x="120" y="398">Zálohy</text><text x="485" y="418">Účtovníctvo</text></g>
+        <rect x="278" y="312" width="164" height="40" rx="6" fill="#0a1330"/>
+        <text x="360" y="338" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">VPN bez MFA</text>
+      </svg>
+      <figcaption>Ilustrácia: kde má firma „horúčku“</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main id="obsah">
+<section id="utok" class="orange">
+  <div class="wrap split tight">
+    <div class="side stack">
+      <h2>Hackli vás?</h2>
+      <p>Zavolajte a medzitým urobte tieto štyri veci. Ak nezdvíhame, napíšte e-mail.</p>
+      <p class="phone"><a href="tel:{{PHONE_LINK}}">{{PHONE}}</a></p>
+      <p><a href="mailto:{{EMAIL}}?subject=Útok">{{EMAIL}}</a></p>
+    </div>
+    <ol class="main steps">
+      <li><strong>Odpojte napadnuté zariadenia od siete.</strong> Kábel aj Wi-Fi. Odpojte aj zálohy.</li>
+      <li><strong>Nevypínajte ich a nič nemažte.</strong> V pamäti a logoch sú stopy po útočníkovi.</li>
+      <li><strong>Heslá meňte len z čistého zariadenia.</strong> Začnite účtami administrátorov.</li>
+      <li><strong>Neplaťte a neodpisujte útočníkovi.</strong> Najprv spolu zistíme, čo sa dá obnoviť.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="sluzby" class="wrap pad">
+  <h2 class="big">Čo pre vás vieme urobiť</h2>
+  <div class="split group g-ink">
+    <h3 class="side">Pred útokom</h3>
+    <div class="main cards">
+      <div><h4>Previerka zraniteľností</h4><p>Sken toho, čo je z vašej firmy vidieť z internetu, a kontrola serverov, účtov a pošty. Výsledky ručne overíme.</p></div>
+      <div><h4>Zabezpečenie cloudu a Microsoft 365</h4><p>Kontrola nastavení AWS, Azure a Microsoft 365: prístupy, zdieľanie, logy, dvojfaktor.</p></div>
+      <div><h4>Oprava a spevnenie systémov</h4><p>Nájdené chyby aj opravíme: Windows, Linux, Active Directory, vzdialený prístup.</p></div>
+      <div><h4>Skúška obnovy zo záloh</h4><p>Naozaj obnovíme vybraný systém a zmeriame, ako dlho by firma po útoku stála.</p></div>
+    </div>
+  </div>
+  <div class="split group g-hot">
+    <h3 class="side">Po útoku</h3>
+    <div class="main cards">
+      <div><h4>Zvládnutie incidentu</h4><p>Zastavíme šírenie, zistíme, kade útočník prišiel, a pomôžeme bezpečne obnoviť prevádzku.</p></div>
+      <div><h4>Threat hunting</h4><p>Cielene hľadáme útočníka, ktorý v sieti ostal alebo o ňom ešte neviete. Vhodné aj bez incidentu.</p></div>
+    </div>
+  </div>
+  <div class="split group g-blue">
+    <h3 class="side">Priebežne</h3>
+    <div class="main cards">
+      <div><h4>Externý manažér kybernetickej bezpečnosti</h4><p>Riadenie rizík, dokumentácia a príprava na audit podľa zákona, bez človeka na plný úväzok.</p></div>
+      <div><h4>Mesačný dohľad</h4><p>Pravidelný sken, kontrola nových zraniteľností a krátky report s tým, čo treba riešiť.</p></div>
+      <div><h4>Školenie zamestnancov</h4><p>Hodina na skutočných príkladoch a skúšobný phishing bez zahanbovania ľudí.</p></div>
+      <div><h4>Bezpečné zavedenie AI</h4><p>Pravidlá, prístupy a nastavenie nástrojov, aby firemné dáta neodchádzali, kam nemajú.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="previerka" class="ink">
+  <div class="wrap pad split">
+    <div class="side stack">
+      <h2 class="big">Začnite previerkou s pevnou cenou</h2>
+      <p>Po úvodnom hovore dostanete cenu, rozsah aj termín. Až potom sa rozhodnete.</p>
+      <p><a class="btn hot" href="#kontakt">Objednať previerku</a></p>
+    </div>
+    <div class="main rows">
+      <div><h3>Úvodný hovor, 30 minút</h3><p>Zistíme, na čom firma stojí a čo by ju zastavilo. Nezáväzne.</p></div>
+      <div><h3>Písomný súhlas a rozsah</h3><p>Podpíšeme mlčanlivosť a presný zoznam systémov. Bez vášho súhlasu nič netestujeme.</p></div>
+      <div><h3>Previerka za prevádzky</h3><p>Testujeme šetrne a v dohodnutom čase. Kritickú chybu hlásime hneď, nečakáme na report.</p></div>
+      <div><h3>Report a spoločný rozbor</h3><p>Jedna strana pre vedenie, technická časť pre IT a opravy zoradené podľa dôležitosti. Po oprave nález skontrolujeme znova.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="nis2" class="wrap pad">
+  <h2 class="big narrow">Týka sa vás zákon o kybernetickej bezpečnosti?</h2>
+  <p class="narrow">Slovenská úprava smernice NIS2 sa vzťahuje najmä na firmy zhruba od 50 zamestnancov alebo s obratom nad 10 miliónov eur vo vybraných odvetviach. Posúdiť to musí každá firma sama. Pomôžeme vám s tým.</p>
+  <div class="facts">
+    <p><strong>12 mesiacov</strong> od zápisu do registra na zavedenie bezpečnostných opatrení</p>
+    <p><strong>24 mesiacov</strong> od zápisu na prvý audit alebo samohodnotenie</p>
+    <p><strong>24 hodín</strong> na včasné varovanie o závažnom incidente, podrobnosti do 72 hodín</p>
+  </div>
+  <p class="note">Zákon č. 69/2018 Z. z. v znení zákona č. 366/2024 Z. z. Informatívny prehľad, nie právne poradenstvo.</p>
+</section>
+
+<section id="kto" class="pale">
+  <div class="wrap pad split">
+    <h2 class="side big">Útoky riešim každý deň, nielen v prezentácii</h2>
+    <div class="main stack">
+      <p>Volám sa {{NAME}}. Pracujem ako cyber threat hunter vo veľkej korporácii, kde denne vyhľadávam a riešim kybernetické útoky. Predtým som dlhé roky zabezpečoval infraštruktúru a venujem sa aj DevSecOps. Tieto skúsenosti prinášam firmám, ktoré vlastný bezpečnostný tím nemajú.</p>
+      <p>S vašou firmou budem hovoriť priamo ja, od prvého hovoru po záverečný report.</p>
+      <ul class="creds">
+        <li>Certifikát manažéra kybernetickej bezpečnosti (NBÚ)</li>
+        <li>AWS Solutions Architect</li>
+        <li>Claude Architect Professional</li>
+        <li>Windows, Linux, AWS a Azure</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap pad split">
+  <h2 class="side big">Na čo sa firmy pýtajú</h2>
+  <div class="main faq">
+    <details open><summary>Sme malá firma. Prečo by na nás niekto útočil?</summary><p>Veľa útokov je automatizovaných. Útočník neskúma, kto ste, hľadá nezaplátaný server alebo uniknuté heslo.</p></details>
+    <details open><summary>Máme IT dodávateľa. Nestačí to?</summary><p>IT dodávateľ drží firmu v chode. My sme nezávislá kontrola a s vaším dodávateľom budeme spolupracovať, nie ho nahrádzať.</p></details>
+    <details open><summary>Zastaví previerka našu prevádzku?</summary><p>Riziko je nízke. Citlivé systémy vopred označíme a testujeme ich mimo pracovného času alebo vôbec.</p></details>
+    <details open><summary>Zaručíte, že nás nikto nenapadne?</summary><p>Nie, a nikto poctivý to nezaručí. Vieme však výrazne sťažiť vstup a skrátiť čas, za ktorý sa z útoku pozbierate.</p></details>
+  </div>
+</section>
+
+<section id="kontakt" class="blue">
+  <div class="wrap pad split">
+    <div class="side stack">
+      <h2 class="big">Napíšte nám, čo vás trápi</h2>
+      <p>Stačí pár viet: čím sa firma zaoberá, koľko máte ľudí a čo potrebujete. Heslá ani citlivé údaje neposielajte.</p>
+    </div>
+    <div class="main stack contact">
+      <p><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p>
+      <p><a href="tel:{{PHONE_LINK}}">{{PHONE}}</a></p>
+      <p class="plain">Hacklima je služba spoločnosti {{COMPANY}} Odpovede vám prídu z adresy {{EMAIL}}.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ink">
+  <div class="wrap foot">
+    <span class="grow">{{COMPANY}}</span>
+    <span>IČO: {{ICO}}</span>
+    <span>{{ADDRESS}}</span>
+    <span>{{REGISTER}}</span>
+    <a href="/ochrana-udajov.html">Ochrana osobných údajov</a>
+  </div>
+</footer>
+</body>
+</html>

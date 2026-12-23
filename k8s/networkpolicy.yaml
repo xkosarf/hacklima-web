@@ -1,0 +1,12 @@
+# Lab a web zdieľajú jeden cluster: pod webu prijíma len HTTP a sám nikam nevolá.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: hacklima-web
+spec:
+  podSelector:
+    matchLabels: {app: hacklima-web}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - ports:
+        - {protocol: TCP, port: 8080}
