@@ -4,6 +4,7 @@ Statický web hacklima.sk. Push do `main` zostaví image, nahrá ho do GHCR a pr
 
 - `config.json`: meno, kontakt a údaje firmy. Kým je niečo prázdne, build zámerne zlyhá a nič sa nenasadí.
 - `certs.json`: certifikáty. Obrázky odznakov patria do `site/badges/`, odkaz na overenie do `url`.
+- `logo.svg`: logo v hlavičke. Ikony a náhľad pre zdieľanie sú v `site/`.
 - `site/`: texty a vzhľad.
 - `k8s/`: manifesty pre Argo CD.
 - `deploy/hacklima-web-app.yaml`: Application, patrí do repa `k3s-gitops-argo`.

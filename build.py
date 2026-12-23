@@ -30,6 +30,8 @@ def cert(c):
 
 certs = "\n".join(cert(c) for c in json.loads((root / "certs.json").read_text("utf-8")))
 
+logo = (root / "logo.svg").read_text("utf-8")
+
 dist = root / "dist"
 shutil.rmtree(dist, ignore_errors=True)
 shutil.copytree(root / "site", dist)
@@ -37,6 +39,7 @@ shutil.copytree(root / "site", dist)
 css = hashlib.sha256((dist / "style.css").read_bytes()).hexdigest()[:8]
 for page in dist.glob("*.html"):
     text = re.sub(r"\{\{(\w+)\}\}", lambda m: html.escape(values[m[1]]), page.read_text("utf-8").replace("{{CERTS}}", certs)
+                  .replace("{{LOGO}}", logo)
                   .replace("/style.css", f"/style.css?v={css}"))
     page.write_text(text, "utf-8")
 

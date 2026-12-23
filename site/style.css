@@ -101,10 +101,10 @@ figcaption{font-size:14px;text-align:center}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .menu-btn{display:none}
-@media (min-width:861px){
+@media (min-width:921px){
 .menu[popover]{display:flex;gap:4px 32px;position:static;width:auto;height:auto;margin:0;padding:0;border:0;overflow:visible;background:none;color:inherit}
 }
-@media (max-width:860px){
+@media (max-width:920px){
 .nav{flex-wrap:nowrap;gap:12px;padding-block:14px}
 .nav .small{order:1;white-space:nowrap;padding:9px 16px}
 .menu-btn{order:2;flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:6px;background:#2050ee;color:#fff;cursor:pointer}
@@ -113,3 +113,7 @@ figcaption{font-size:14px;text-align:center}
 .menu a+a{border-top:1px solid var(--pale)}
 }
 @media (max-width:359px){.nav{gap:10px}.nav .logo{font-size:18px}.nav .small{padding-inline:9px;font-size:15px}}
+.nav .logo{line-height:0}
+.logo-svg{height:29px;width:auto}
+@media (max-width:480px){.logo-svg{height:24px}}
+@media (max-width:359px){.logo-svg{height:19px}}
