@@ -9,4 +9,4 @@ resources:
 images:
   - name: ghcr.io/xkosarf/hacklima-web
     # Nastavuje workflow Release pri každom pushi do main.
-    newTag: sha-bf70079
+    newTag: sha-852e144
